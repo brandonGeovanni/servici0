@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario Hospitalario</title>
+
+    <link rel="stylesheet" href="codigo.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script type="module" src="codigo.js"></script>
+</head>
+<body>
+
+<main class="contenedor">
+
+    <h1>Sistema de Inventario Hospitalario</h1>
+
+    <section class="acceso-pagina">
+        <h2>Acceso al sistema</h2>
+        <p>Escanea este código QR para acceder al sistema desde otro dispositivo.</p>
+        <div id="codigoAccesoQR"></div>
+        <small>Acceso mediante código QR</small>
+    </section>
+
+    <nav class="menu">
+        <button id="btnGenerar">Generar código</button>
+        <button id="btnInformacion">Mostrar información</button>
+    </nav>
+
+    <!-- GENERAR CÓDIGO -->
+    <section id="seccionGenerar">
+
+        <div id="login">
+            <h2>Acceso administrativo</h2>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" placeholder="Ingresa tu usuario">
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" placeholder="Ingresa tu contraseña">
+
+            <button id="btnLogin">Iniciar sesión</button>
+            <p id="mensajeLogin"></p>
+        </div>
+
+        <div id="formularioInventario" hidden>
+            <h2>Registrar inventario</h2>
+
+            <label for="descripcion">Descripción del equipo</label>
+            <input type="text" id="descripcion" placeholder="Ej. Monitor">
+
+            <label for="numeroInventario">Número Nacional de Inventario</label>
+            <input type="text" id="numeroInventario" placeholder="Número de inventario">
+
+            <label for="marca">Marca</label>
+            <input type="text" id="marca" placeholder="Marca">
+
+            <label for="modelo">Modelo</label>
+            <input type="text" id="modelo" placeholder="Modelo">
+
+            <label for="ubicacion">Ubicación</label>
+            <input type="text" id="ubicacion" placeholder="Ubicación">
+
+            <label for="centroCostos">Centro de costos</label>
+            <input type="text" id="centroCostos" placeholder="Centro de costos">
+
+            <label for="comentarios">Comentarios o avances</label>
+            <textarea id="comentarios" placeholder="Comentarios o avances"></textarea>
+
+            <button class="btn-generar" id="generar">Generar código QR</button>
+
+            <p id="estado">Esperando información...</p>
+
+            <div id="codigoQR"></div>
+
+            <button id="descargar" disabled>Descargar código QR</button>
+
+            <button id="btnCerrarSesion" class="btn-cerrar">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </section>
+
+    <!-- MOSTRAR INFORMACIÓN -->
+    <section id="seccionInformacion" hidden>
+
+        <h2>Inventario registrado</h2>
+
+        <div class="buscador-inventario">
+            <label for="buscarInventario">
+                Buscar por Número Nacional de Inventario
+            </label>
+
+            <input
+                type="text"
+                id="buscarInventario"
+                placeholder="Escribe el número de inventario"
+            >
+
+            <button id="btnBuscar">Buscar</button>
+            <button id="btnMostrarTodos">Mostrar todos</button>
+        </div>
+
+        <p id="estadoBusqueda"></p>
+
+        <!-- FORMULARIO PARA EDITAR -->
+        <div id="formularioEditar" hidden>
+            <h2>Editar inventario</h2>
+
+            <input type="hidden" id="editarId">
+
+            <label for="editarDescripcion">Descripción</label>
+            <input type="text" id="editarDescripcion">
+
+            <label for="editarNumero">Número Nacional de Inventario</label>
+            <input type="text" id="editarNumero">
+
+            <label for="editarMarca">Marca</label>
+            <input type="text" id="editarMarca">
+
+            <label for="editarModelo">Modelo</label>
+            <input type="text" id="editarModelo">
+
+            <label for="editarUbicacion">Ubicación</label>
+            <input type="text" id="editarUbicacion">
+
+            <label for="editarCentroCostos">Centro de costos</label>
+            <input type="text" id="editarCentroCostos">
+
+            <label for="editarComentarios">Comentarios o avances</label>
+            <textarea id="editarComentarios"></textarea>
+
+            <button id="btnGuardarEdicion">Guardar cambios</button>
+            <button id="btnCancelarEdicion" class="btn-cerrar">Cancelar</button>
+        </div>
+
+        <div id="listaInformacion"></div>
+
+        <button id="btnActualizar">Actualizar información</button>
+
+    </section>
+
+</main>
+
+</body>
+</html>
